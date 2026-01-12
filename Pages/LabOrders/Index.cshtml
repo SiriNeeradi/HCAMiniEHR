@@ -1,0 +1,35 @@
+﻿@page
+@model HCAMiniEHR.Pages.LabOrders.IndexModel
+
+<h2>Lab Orders</h2>
+
+<div class="mb-3">
+    <strong>Patient:</strong> @Model.Appointment!.Patient?.FullName <br />
+    <strong>Doctor:</strong> @Model.Appointment!.Doctor?.FullName <br />
+    <strong>Appointment Date:</strong>
+    @Model.Appointment!.AppointmentDate.ToString("dd-MMM-yyyy")
+</div>
+
+<a asp-page="/Appointments/Index"
+   asp-route-patientId="@Model.Appointment.PatientId"
+   class="btn btn-secondary mb-3">
+    Back to Appointments
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Test Name</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var lab in Model.LabOrders)
+        {
+            <tr>
+                <td>@lab.TestName</td>
+                <td>@lab.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>

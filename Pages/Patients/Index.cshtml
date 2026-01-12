@@ -1,0 +1,33 @@
+﻿@page
+@model HCAMiniEHR.Pages.Patients.IndexModel
+
+<h2>Patients</h2>
+
+<a asp-page="Create" class="btn btn-primary mb-3">Add Patient</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Date of Birth</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var patient in Model.Patients)
+        {
+            <tr>
+                <td>@patient.FullName</td>
+                <td>@patient.Gender</td>
+                <td>@(patient.DateOfBirth?.ToString("dd-MMM-yyyy") ?? "N/A")</td>
+                <td>
+                    <a asp-page="Edit" asp-route-id="@patient.PatientId" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-page="Delete" asp-route-id="@patient.PatientId" class="btn btn-sm btn-danger">Delete</a>
+                    <a asp-page="/Appointments/Index" asp-route-patientId="@patient.PatientId"
+                       class="btn btn-sm btn-info">Appointments</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
