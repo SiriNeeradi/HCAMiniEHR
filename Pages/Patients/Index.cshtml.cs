@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using HCAMiniEHR.Data;
-using HCAMiniEHR.Models;
+using HCAMiniEHR.DTOs;
 
 namespace HCAMiniEHR.Pages.Patients
 {
@@ -14,12 +14,19 @@ namespace HCAMiniEHR.Pages.Patients
             _context = context;
         }
 
-        public IList<Patient> Patients { get; set; } = new List<Patient>();
+        public IList<PatientSummaryDTO> Patients { get; set; } = new List<PatientSummaryDTO>();
 
         public async Task OnGetAsync()
         {
             Patients = await _context.Patients
                 .OrderBy(p => p.FullName)
+                .Select(p => new PatientSummaryDTO
+                {
+                    PatientId = p.PatientId,
+                    FullName = p.FullName,
+                    Gender = p.Gender,
+                    DateOfBirth = p.DateOfBirth
+                })
                 .ToListAsync();
         }
     }

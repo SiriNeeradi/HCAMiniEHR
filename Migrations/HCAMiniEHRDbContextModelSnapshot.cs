@@ -65,7 +65,7 @@ namespace HCAMiniEHR.Migrations
                         {
                             AppointmentId = 1,
                             AppointmentDate = new DateTime(2026, 1, 13, 0, 0, 0, 0, DateTimeKind.Local),
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5959),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6102),
                             DoctorId = 5,
                             PatientId = 1,
                             Reason = "General Checkup",
@@ -75,7 +75,7 @@ namespace HCAMiniEHR.Migrations
                         {
                             AppointmentId = 2,
                             AppointmentDate = new DateTime(2026, 1, 14, 0, 0, 0, 0, DateTimeKind.Local),
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5984),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6126),
                             DoctorId = 1,
                             PatientId = 2,
                             Reason = "Chest Pain",
@@ -85,7 +85,7 @@ namespace HCAMiniEHR.Migrations
                         {
                             AppointmentId = 3,
                             AppointmentDate = new DateTime(2026, 1, 15, 0, 0, 0, 0, DateTimeKind.Local),
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5988),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6130),
                             DoctorId = 2,
                             PatientId = 3,
                             Reason = "Knee Pain",
@@ -95,7 +95,7 @@ namespace HCAMiniEHR.Migrations
                         {
                             AppointmentId = 4,
                             AppointmentDate = new DateTime(2026, 1, 16, 0, 0, 0, 0, DateTimeKind.Local),
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5990),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6132),
                             DoctorId = 3,
                             PatientId = 4,
                             Reason = "Skin Allergy",
@@ -105,7 +105,7 @@ namespace HCAMiniEHR.Migrations
                         {
                             AppointmentId = 5,
                             AppointmentDate = new DateTime(2026, 1, 17, 0, 0, 0, 0, DateTimeKind.Local),
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5993),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6135),
                             DoctorId = 4,
                             PatientId = 5,
                             Reason = "Headache",
@@ -187,7 +187,7 @@ namespace HCAMiniEHR.Migrations
                         new
                         {
                             DoctorId = 1,
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5494),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(5706),
                             FullName = "Dr. Ananya Rao",
                             IsActive = true,
                             Specialization = "Cardiology"
@@ -195,7 +195,7 @@ namespace HCAMiniEHR.Migrations
                         new
                         {
                             DoctorId = 2,
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5517),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(5732),
                             FullName = "Dr. Vikram Singh",
                             IsActive = true,
                             Specialization = "Orthopedics"
@@ -203,7 +203,7 @@ namespace HCAMiniEHR.Migrations
                         new
                         {
                             DoctorId = 3,
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5519),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(5734),
                             FullName = "Dr. Meera Iyer",
                             IsActive = true,
                             Specialization = "Dermatology"
@@ -211,7 +211,7 @@ namespace HCAMiniEHR.Migrations
                         new
                         {
                             DoctorId = 4,
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5520),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(5735),
                             FullName = "Dr. Karthik N",
                             IsActive = true,
                             Specialization = "Neurology"
@@ -219,7 +219,7 @@ namespace HCAMiniEHR.Migrations
                         new
                         {
                             DoctorId = 5,
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5522),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(5737),
                             FullName = "Dr. Pooja Sharma",
                             IsActive = true,
                             Specialization = "General Medicine"
@@ -261,7 +261,7 @@ namespace HCAMiniEHR.Migrations
                         {
                             LabOrderId = 1,
                             AppointmentId = 1,
-                            OrderedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(6029),
+                            OrderedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6169),
                             Status = "Pending",
                             TestName = "Blood Test"
                         },
@@ -269,7 +269,7 @@ namespace HCAMiniEHR.Migrations
                         {
                             LabOrderId = 2,
                             AppointmentId = 1,
-                            OrderedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(6034),
+                            OrderedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6174),
                             Status = "Pending",
                             TestName = "Urine Test"
                         },
@@ -277,7 +277,7 @@ namespace HCAMiniEHR.Migrations
                         {
                             LabOrderId = 3,
                             AppointmentId = 1,
-                            OrderedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(6036),
+                            OrderedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6175),
                             Status = "Ordered",
                             TestName = "Lipid Profile"
                         },
@@ -285,7 +285,7 @@ namespace HCAMiniEHR.Migrations
                         {
                             LabOrderId = 4,
                             AppointmentId = 2,
-                            OrderedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(6038),
+                            OrderedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6177),
                             Status = "Completed",
                             TestName = "ECG"
                         },
@@ -293,7 +293,7 @@ namespace HCAMiniEHR.Migrations
                         {
                             LabOrderId = 5,
                             AppointmentId = 3,
-                            OrderedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(6039),
+                            OrderedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6178),
                             Status = "Pending",
                             TestName = "X-Ray"
                         });
@@ -335,7 +335,7 @@ namespace HCAMiniEHR.Migrations
                         new
                         {
                             PatientId = 1,
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5880),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6028),
                             DateOfBirth = new DateTime(1995, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Ravi Kumar",
                             Gender = "Male"
@@ -343,7 +343,7 @@ namespace HCAMiniEHR.Migrations
                         new
                         {
                             PatientId = 2,
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5900),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6043),
                             DateOfBirth = new DateTime(1990, 8, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Sita Devi",
                             Gender = "Female"
@@ -351,7 +351,7 @@ namespace HCAMiniEHR.Migrations
                         new
                         {
                             PatientId = 3,
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5902),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6045),
                             DateOfBirth = new DateTime(1988, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Amit Shah",
                             Gender = "Male"
@@ -359,7 +359,7 @@ namespace HCAMiniEHR.Migrations
                         new
                         {
                             PatientId = 4,
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5906),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6049),
                             DateOfBirth = new DateTime(1997, 3, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Neha Verma",
                             Gender = "Female"
@@ -367,7 +367,7 @@ namespace HCAMiniEHR.Migrations
                         new
                         {
                             PatientId = 5,
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5908),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6051),
                             DateOfBirth = new DateTime(1985, 11, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Kiran Rao",
                             Gender = "Male"
@@ -375,14 +375,14 @@ namespace HCAMiniEHR.Migrations
                         new
                         {
                             PatientId = 6,
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5910),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6053),
                             FullName = "Priya Nair",
                             Gender = "Female"
                         },
                         new
                         {
                             PatientId = 7,
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5911),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6055),
                             DateOfBirth = new DateTime(1999, 9, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Arjun Patel",
                             Gender = "Male"
@@ -390,14 +390,14 @@ namespace HCAMiniEHR.Migrations
                         new
                         {
                             PatientId = 8,
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5913),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6057),
                             FullName = "Lakshmi Iyer",
                             Gender = "Female"
                         },
                         new
                         {
                             PatientId = 9,
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5915),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6058),
                             DateOfBirth = new DateTime(1978, 7, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Suresh Babu",
                             Gender = "Male"
@@ -405,7 +405,7 @@ namespace HCAMiniEHR.Migrations
                         new
                         {
                             PatientId = 10,
-                            CreatedAt = new DateTime(2026, 1, 12, 14, 17, 12, 986, DateTimeKind.Local).AddTicks(5917),
+                            CreatedAt = new DateTime(2026, 1, 12, 17, 5, 26, 824, DateTimeKind.Local).AddTicks(6060),
                             DateOfBirth = new DateTime(2000, 2, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             FullName = "Divya Reddy",
                             Gender = "Female"

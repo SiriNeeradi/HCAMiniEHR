@@ -1,10 +1,89 @@
 ﻿@page
-@model IndexModel
+@model HCAMiniEHR.Pages.IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+
+<h2 class="mb-4">Healthcare Management Dashboard</h2>
+
+<div class="row g-4">
+
+    <!-- Patients -->
+    <div class="col-md-4">
+        <div class="card shadow-sm border-primary">
+            <div class="card-body">
+                <h5 class="card-title text-primary">Patients</h5>
+                <h2>@Model.TotalPatients</h2>
+                <p class="text-muted">Registered patients</p>
+
+                <a asp-page="/Patients/Index" class="btn btn-primary btn-sm">
+                    Manage Patients
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointments -->
+    <div class="col-md-4">
+        <div class="card shadow-sm border-success">
+            <div class="card-body">
+                <h5 class="card-title text-success">Appointments</h5>
+                <h2>@Model.TotalAppointments</h2>
+                <p class="text-muted">Scheduled appointments</p>
+
+                <a asp-page="/Appointments/Index" class="btn btn-success btn-sm">
+                    View Appointments
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lab Orders -->
+    <div class="col-md-4">
+        <div class="card shadow-sm border-warning">
+            <div class="card-body">
+                <h5 class="card-title text-warning">Pending Lab Orders</h5>
+                <h2>@Model.PendingLabOrders</h2>
+                <p class="text-muted">Awaiting processing</p>
+
+                <a asp-page="/LabOrders/Index" class="btn btn-warning btn-sm">
+                    View Lab Orders
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr class="my-4" />
+
+<h4>Quick Actions</h4>
+
+<div class="row g-3">
+   
+    <div class="col-md-3">
+        <a asp-page="/Patients/Create" class="btn btn-outline-primary w-100">
+            ➕ Add Patient
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a asp-page="/Appointments/Create" class="btn btn-outline-success w-100">
+            ➕ Schedule Appointment
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a asp-page="/LabOrders/Create" class="btn btn-outline-warning w-100">
+            ➕ Create Lab Order
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a asp-page="/Reports" class="btn btn-outline-dark w-100">
+            📊 Reports
+        </a>
+    </div>
+
 </div>
