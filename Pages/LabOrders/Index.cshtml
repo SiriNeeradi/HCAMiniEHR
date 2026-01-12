@@ -3,32 +3,32 @@
 
 <h2>Lab Orders</h2>
 
-<div class="mb-3">
-    <strong>Patient:</strong> @Model.Appointment!.Patient?.FullName <br />
-    <strong>Doctor:</strong> @Model.Appointment!.Doctor?.FullName <br />
-    <strong>Appointment Date:</strong>
-    @Model.Appointment!.AppointmentDate.ToString("dd-MMM-yyyy")
-</div>
-
-<a asp-page="/Appointments/Index"
-   asp-route-patientId="@Model.Appointment.PatientId"
-   class="btn btn-secondary mb-3">
-    Back to Appointments
-</a>
+<a asp-page="Create" class="btn btn-primary mb-3">Add Lab Order</a>
 
 <table class="table table-bordered table-striped">
-    <thead>
+    <thead class="table-light">
         <tr>
             <th>Test Name</th>
             <th>Status</th>
+            <th>Appointment</th>
+            <th>Patient</th>
+            <th>Ordered At</th>
         </tr>
     </thead>
     <tbody>
-        @foreach (var lab in Model.LabOrders)
+        @foreach (var l in Model.LabOrders)
         {
             <tr>
-                <td>@lab.TestName</td>
-                <td>@lab.Status</td>
+                <td>@l.TestName</td>
+                <td>
+                    <span class="badge bg-@(l.Status == "Pending" ? "warning" :
+                                                                  l.Status == "Completed" ? "success" : "secondary")">
+                        @l.Status
+                    </span>
+                </td>
+                <td>#@l.AppointmentId</td>
+                <td>@l.Appointment.Patient.FullName</td>
+                <td>@l.OrderedAt.ToString("dd-MMM-yyyy")</td>
             </tr>
         }
     </tbody>
