@@ -1,2 +1,60 @@
 ﻿@page
 @model HCAMiniEHR.Pages.Appointments.CreateModel
+
+<h2>Create Appointment</h2>
+
+<div class="card p-4">
+    <form method="post">
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <!-- PATIENT -->
+        <div class="mb-3">
+            <label class="form-label">Patient</label>
+            <select asp-for="Input.PatientId"
+                    asp-items="Model.Patients"
+                    class="form-select">
+                <option value="">-- Select Patient --</option>
+            </select>
+            <span asp-validation-for="Input.PatientId" class="text-danger"></span>
+        </div>
+
+        <!-- DOCTOR -->
+        <div class="mb-3">
+            <label class="form-label">Doctor</label>
+            <select asp-for="Input.DoctorId"
+                    asp-items="Model.Doctors"
+                    class="form-select">
+                <option value="">-- Select Doctor --</option>
+            </select>
+            <span asp-validation-for="Input.DoctorId" class="text-danger"></span>
+        </div>
+
+        <!-- DATE -->
+        <div class="mb-3">
+            <label class="form-label">Date</label>
+            <input asp-for="Input.AppointmentDate"
+                   type="date"
+                   class="form-control"
+                   min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                   max="@DateTime.Today.AddMonths(5).ToString("yyyy-MM-dd")" />
+
+        </div>
+
+        <!-- REASON -->
+        <div class="mb-3">
+            <label class="form-label">Reason</label>
+            <input asp-for="Input.Reason"
+                   class="form-control"
+                   oninput="this.value = this.value.toLowerCase().replace(/[^a-z\s]/g,'');" />
+            <span asp-validation-for="Input.Reason" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Save</button>
+        <a asp-page="/Appointments/Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,44 +1,131 @@
 ﻿@page
 @model HCAMiniEHR.Pages.Appointments.IndexModel
 
-<h2>Appointments for @Model.Patient!.FullName</h2>
+<h2>Appointments</h2>
 
-<a asp-page="Create"
-   asp-route-patientId="@Model.Patient.PatientId"
-   class="btn btn-primary mb-3">
-    Add Appointment
-</a>
+@* ===============================
+   GLOBAL VIEW (NO patientId)
+   =============================== *@
+@if (Model.PatientId == null)
+{
+    if (Request.Query["type"] == "past")
+    {
+        <p class="text-muted">Showing <strong>Past Appointments</strong></p>
+    }
+    else
+    {
+        <p class="text-muted">Showing <strong>Scheduled Appointments</strong></p>
+    }
 
-<a asp-page="/Patients/Index" class="btn btn-secondary mb-3">
-    Back to Patients
-</a>
+    <div class="mb-3">
+        <a asp-page="Index"
+           asp-route-type="scheduled"
+           class="btn btn-outline-success me-2">
+            📅 Scheduled Appointments
+        </a>
 
+        <a asp-page="Index"
+           asp-route-type="past"
+           class="btn btn-outline-secondary">
+            ⏳ Past Appointments
+        </a>
+    </div>
+}
+
+@* ===============================
+   SUCCESS MESSAGE
+   =============================== *@
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@* ===============================
+   PATIENT CONTEXT HEADING
+   =============================== *@
+@if (Model.PatientName != null)
+{
+    <h5 class="mb-3">
+        Appointments for <strong>@Model.PatientName</strong>
+    </h5>
+}
+
+@* ===============================
+   SCHEDULE BUTTON
+   =============================== *@
+@if (Model.PatientId != null)
+{
+    <a asp-page="/Appointments/Create"
+       asp-route-patientId="@Model.PatientId"
+       class="btn btn-outline-success mb-3">
+        ➕ Schedule Appointment
+    </a>
+}
+else
+{
+    <a asp-page="/Appointments/Create"
+       class="btn btn-outline-success mb-3">
+        ➕ Schedule Appointment
+    </a>
+}
+
+@* ===============================
+   APPOINTMENTS TABLE
+   =============================== *@
 <table class="table table-bordered table-striped">
     <thead>
         <tr>
             <th>Date</th>
+
+            @if (Model.PatientId == null)
+            {
+                <th>Patient</th>
+            }
+
             <th>Doctor</th>
             <th>Reason</th>
             <th>Status</th>
-            <th>Lab Orders</th>
         </tr>
     </thead>
     <tbody>
-        @foreach (var appt in Model.Appointments)
+        @if (!Model.Appointments.Any())
         {
             <tr>
-                <td>@appt.AppointmentDate.ToString("dd-MMM-yyyy")</td>
-                <td>@appt.Doctor?.FullName</td>
-                <td>@appt.Reason</td>
-                <td>@appt.Status</td>
-                <td>
-                    <a asp-page="/LabOrders/Index"
-                       asp-route-appointmentId="@appt.AppointmentId"
-                       class="btn btn-sm btn-info">
-                        View
-                    </a>
+                <td colspan="5" class="text-center text-muted">
+                    No appointments found.
                 </td>
             </tr>
         }
+        else
+        {
+            @foreach (var a in Model.Appointments)
+            {
+                <tr>
+                    <td>@a.AppointmentDate.ToString("dd-MMM-yyyy")</td>
+
+                    @if (Model.PatientId == null)
+                    {
+                        <td>@a.PatientName</td>
+                    }
+
+                    <td>@a.DoctorName</td>
+                    <td>@a.Reason</td>
+                    <td>@a.Status</td>
+                </tr>
+            }
+        }
     </tbody>
 </table>
+
+@* ===============================
+   BACK BUTTON (PATIENT VIEW)
+   =============================== *@
+@if (Model.PatientId != null)
+{
+    <a asp-page="/Patients/Index" class="btn btn-secondary">
+        ← Back to Patients
+    </a>
+}

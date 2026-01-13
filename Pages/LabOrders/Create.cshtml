@@ -4,30 +4,25 @@
 <h2>Create Lab Order</h2>
 
 <form method="post">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
     <div class="mb-3">
         <label class="form-label">Appointment</label>
-        <select asp-for="LabOrder.AppointmentId"
+        <select asp-for="Input.AppointmentId"
                 asp-items="Model.AppointmentList"
                 class="form-select">
-
             <option value="">-- Select Appointment --</option>
         </select>
-        <span asp-validation-for="LabOrder.AppointmentId" class="text-danger"></span>
+        <span asp-validation-for="Input.AppointmentId" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label class="form-label">Test Name</label>
-        <input asp-for="LabOrder.TestName" class="form-control" />
-        <span asp-validation-for="LabOrder.TestName" class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label class="form-label">Status</label>
-        <select asp-for="LabOrder.Status" class="form-select">
-            <option>Pending</option>
-            <option>Ordered</option>
-            <option>Completed</option>
-        </select>
+        <input asp-for="Input.TestName"
+               class="form-control"
+               oninput="this.value = this.value.toLowerCase();" />
+        <span asp-validation-for="Input.TestName" class="text-danger"></span>
     </div>
 
     <button type="submit" class="btn btn-success">Save</button>

@@ -1,5 +1,5 @@
-using HCAMiniEHR.Data;
-using HCAMiniEHR.Models;
+﻿using HCAMiniEHR.Data;
+using HCAMiniEHR.Models.InputModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -16,62 +16,48 @@ namespace HCAMiniEHR.Pages.LabOrders
             _context = context;
         }
 
-        // ===== Bind LabOrder =====
         [BindProperty]
-        public LabOrder LabOrder { get; set; } = new();
+        public LabOrderInputModel Input { get; set; } = new();
 
-        // ===== Dropdown =====
         public SelectList AppointmentList { get; set; } = null!;
 
-        // =========================
-        // GET
-        // =========================
+        // ================= GET =================
         public async Task<IActionResult> OnGetAsync()
         {
             await LoadAppointmentsAsync();
             return Page();
         }
 
-        // =========================
-        // POST
-        // =========================
+        // ================= POST =================
         public async Task<IActionResult> OnPostAsync()
         {
-            Console.WriteLine(" OnPostAsync HIT");
-
             await LoadAppointmentsAsync();
 
             if (!ModelState.IsValid)
+                return Page();
+
+            try
             {
-                Console.WriteLine(" ModelState INVALID");
+                await _context.Database.ExecuteSqlRawAsync(
+                    @"EXEC Healthcare.CreateLabOrder 
+                        @AppointmentId = {0},
+                        @TestName = {1}",
+                    Input.AppointmentId,
+                    Input.TestName.ToLower()
+                );
 
-                foreach (var error in ModelState)
-                {
-                    foreach (var e in error.Value.Errors)
-                    {
-                        Console.WriteLine($"{error.Key} -> {e.ErrorMessage}");
-                    }
-                }
-
+                TempData["Success"] = "Lab order created successfully.";
+                return RedirectToPage("Index");
+            }
+            catch (DbUpdateException ex)
+            {
+                ModelState.AddModelError(string.Empty, ex.InnerException?.Message ?? ex.Message);
                 return Page();
             }
 
-            Console.WriteLine($"AppointmentId = {LabOrder.AppointmentId}");
-            Console.WriteLine($"TestName = {LabOrder.TestName}");
-            Console.WriteLine($"Status = {LabOrder.Status}");
 
-            _context.LabOrders.Add(LabOrder);
-            await _context.SaveChangesAsync();
-
-            Console.WriteLine(" LabOrder Saved");
-
-            return RedirectToPage("Index");
         }
 
-
-        // =========================
-        // Helper
-        // =========================
         private async Task LoadAppointmentsAsync()
         {
             var appointments = await _context.Appointments

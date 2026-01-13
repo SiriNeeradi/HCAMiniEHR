@@ -1,0 +1,20 @@
+﻿@page "{id:int}"
+@model HCAMiniEHR.Pages.LabOrders.EditModel
+
+<h2>Update Lab Order Status</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="LabOrder.LabOrderId" />
+
+    <div class="mb-3">
+        <label>Status</label>
+        <select asp-for="LabOrder.Status" class="form-select">
+            <option>Pending</option>
+            <option>Completed</option>
+            <option>Cancelled</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Update</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>

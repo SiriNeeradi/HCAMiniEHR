@@ -5,10 +5,11 @@
 
 <form method="post">
     <div class="mb-3">
-        <label asp-for="Patient.FullName" class="form-label"></label>
+        <label class="form-label">Full Name</label>
         <input asp-for="Patient.FullName" class="form-control" />
         <span asp-validation-for="Patient.FullName" class="text-danger"></span>
     </div>
+
 
     <div class="mb-3">
         <label asp-for="Patient.Gender" class="form-label"></label>
@@ -23,9 +24,16 @@
 
     <div class="mb-3">
         <label asp-for="Patient.DateOfBirth" class="form-label"></label>
-        <input asp-for="Patient.DateOfBirth" type="date" class="form-control" />
+        <input asp-for="Patient.DateOfBirth"
+               type="date"
+               class="form-control"
+               min="1900-01-01"
+               max="@DateTime.Today.ToString("yyyy-MM-dd")"
+               required />
         <span asp-validation-for="Patient.DateOfBirth" class="text-danger"></span>
     </div>
+
+
 
     <button type="submit" class="btn btn-success">Save</button>
     <a asp-page="Index" class="btn btn-secondary">Cancel</a>

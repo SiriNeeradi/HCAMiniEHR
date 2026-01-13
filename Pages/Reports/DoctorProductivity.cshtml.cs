@@ -18,16 +18,20 @@ namespace HCAMiniEHR.Pages.Reports
 
         public async Task OnGetAsync()
         {
-            Report = await _context.Appointments
-                .Include(a => a.Doctor)
-                .GroupBy(a => a.Doctor.FullName)
-                .Select(g => new DoctorProductivityDTO
-                {
-                    DoctorName = g.Key,
-                    TotalAppointments = g.Count()
-                })
+            Report = await _context.Doctors
+                .GroupJoin(
+                    _context.Appointments,
+                    d => d.DoctorId,
+                    a => a.DoctorId,
+                    (d, appointments) => new DoctorProductivityDTO
+                    {
+                        DoctorName = d.FullName,
+                        TotalAppointments = appointments.Count()
+                    }
+                )
                 .OrderByDescending(d => d.TotalAppointments)
                 .ToListAsync();
         }
+
     }
 }

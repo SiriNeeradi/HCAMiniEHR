@@ -69,9 +69,12 @@
     </div>
 
     <div class="col-md-3">
-        <a asp-page="/Appointments/Create" class="btn btn-outline-success w-100">
+        <a asp-page="/Appointments/Create"
+           asp-route-patientId="1"
+           class="btn btn-outline-success">
             ➕ Schedule Appointment
         </a>
+        
     </div>
 
     <div class="col-md-3">
@@ -81,7 +84,7 @@
     </div>
 
     <div class="col-md-3">
-        <a asp-page="/Reports" class="btn btn-outline-dark w-100">
+        <a asp-page="/Reports/Index" class="btn btn-outline-dark w-100">
             📊 Reports
         </a>
     </div>

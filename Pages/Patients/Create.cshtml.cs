@@ -25,12 +25,16 @@ namespace HCAMiniEHR.Pages.Patients
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
+            {
                 return Page();
+            }
 
             _context.Patients.Add(Patient);
             await _context.SaveChangesAsync();
 
             return RedirectToPage("Index");
         }
+
+
     }
 }

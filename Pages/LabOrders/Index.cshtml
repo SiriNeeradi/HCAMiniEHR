@@ -3,32 +3,57 @@
 
 <h2>Lab Orders</h2>
 
-<a asp-page="Create" class="btn btn-primary mb-3">Add Lab Order</a>
+@if (Model.PatientId != null)
+{
+    <h5 class="text-muted">
+        Showing lab orders for <strong>@Model.PatientName</strong>
+    </h5>
+
+    <a asp-page="/Appointments/Index"
+       asp-route-patientId="@Model.PatientId"
+       class="btn btn-secondary mb-3">
+        ← Back to Appointments
+    </a>
+}
+else
+{
+    <a asp-page="Create" class="btn btn-primary mb-3">
+        Add Lab Order
+    </a>
+}
 
 <table class="table table-bordered table-striped">
-    <thead class="table-light">
+    <thead>
         <tr>
             <th>Test Name</th>
             <th>Status</th>
             <th>Appointment</th>
             <th>Patient</th>
             <th>Ordered At</th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
-        @foreach (var l in Model.LabOrders)
+        @foreach (var item in Model.LabOrders)
         {
             <tr>
-                <td>@l.TestName</td>
+                <td>@item.TestName</td>
                 <td>
-                    <span class="badge bg-@(l.Status == "Pending" ? "warning" :
-                                                                  l.Status == "Completed" ? "success" : "secondary")">
-                        @l.Status
+                    <span class="badge bg-@(item.Status == "Completed" ? "success" :
+                                                                       item.Status == "Pending" ? "warning" : "secondary")">
+                        @item.Status
                     </span>
                 </td>
-                <td>#@l.AppointmentId</td>
-                <td>@l.Appointment.Patient.FullName</td>
-                <td>@l.OrderedAt.ToString("dd-MMM-yyyy")</td>
+                <td>#@item.AppointmentId</td>
+                <td>@item.Appointment.Patient.FullName</td>
+                <td>@item.OrderedAt.ToString("dd-MMM-yyyy")</td>
+                <td>
+                    <a asp-page="Edit"
+                       asp-route-id="@item.LabOrderId"
+                       class="btn btn-sm btn-warning">
+                        Update Status
+                    </a>
+                </td>
             </tr>
         }
     </tbody>

@@ -41,16 +41,14 @@ namespace HCAMiniEHR.Data
 
 
             modelBuilder.Entity<Patient>()
-                .Property(p => p.DateOfBirth)
-                .HasColumnType("date")
-                .HasConversion(
-                    d => d.HasValue
-                        ? d.Value.ToDateTime(TimeOnly.MinValue)
-                        : (DateTime?)null,
-                    d => d.HasValue
-                        ? DateOnly.FromDateTime(d.Value)
-                        : (DateOnly?)null
-                );
+    .Property(p => p.DateOfBirth)
+    .HasColumnType("date")
+    .IsRequired()
+    .HasConversion(
+        d => d.ToDateTime(TimeOnly.MinValue),
+        d => DateOnly.FromDateTime(d)
+    );
+
 
             // =========================
             // Doctor
@@ -64,7 +62,7 @@ namespace HCAMiniEHR.Data
             modelBuilder.Entity<Appointment>()
                 .ToTable("Appointment", tb =>
                 {
-                    // 🔥 REQUIRED WHEN SQL TRIGGERS EXIST
+                    //  REQUIRED WHEN SQL TRIGGERS EXIST
                     tb.UseSqlOutputClause(false);
                 });
 
@@ -84,13 +82,32 @@ namespace HCAMiniEHR.Data
             // LabOrder
             // =========================
             modelBuilder.Entity<LabOrder>()
-    .ToTable("LabOrder");
+            .ToTable("LabOrder");
+            modelBuilder.Entity<LabOrder>()
+                .ToTable("LabOrder", tb =>
+                    {
+                        tb.UseSqlOutputClause(false);
+                        tb.HasTrigger("trg_LabOrder_Audit");
+                    });
 
             modelBuilder.Entity<LabOrder>()
-                .HasOne(l => l.Appointment)
-                .WithMany(a => a.LabOrders)
-                .HasForeignKey(l => l.AppointmentId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .ToTable("LabOrder", tb =>
+                {
+                    tb.UseSqlOutputClause(false);
+                    tb.HasTrigger("trg_LabOrder_PreventCompletedUpdate");
+                }
+
+                );
+            modelBuilder.Entity<LabOrder>()
+                .ToTable("LabOrder", tb =>
+                {
+                    tb.UseSqlOutputClause(false);
+                    tb.HasTrigger("trg_LabOrder_PreventCancelledUpdate");
+                }
+
+                );
+
+
 
             modelBuilder.Entity<LabOrder>()
                 .HasOne(l => l.Appointment)
@@ -117,17 +134,20 @@ namespace HCAMiniEHR.Data
             );
 
             modelBuilder.Entity<Patient>().HasData(
-                new Patient { PatientId = 1, FullName = "Ravi Kumar", Gender = "Male", DateOfBirth = new DateOnly(1995, 5, 10) },
-                new Patient { PatientId = 2, FullName = "Sita Devi", Gender = "Female", DateOfBirth = new DateOnly(1990, 8, 22) },
-                new Patient { PatientId = 3, FullName = "Amit Shah", Gender = "Male", DateOfBirth = new DateOnly(1988, 1, 15) },
-                new Patient { PatientId = 4, FullName = "Neha Verma", Gender = "Female", DateOfBirth = new DateOnly(1997, 3, 30) },
-                new Patient { PatientId = 5, FullName = "Kiran Rao", Gender = "Male", DateOfBirth = new DateOnly(1985, 11, 5) },
-                new Patient { PatientId = 6, FullName = "Priya Nair", Gender = "Female", DateOfBirth = null },
-                new Patient { PatientId = 7, FullName = "Arjun Patel", Gender = "Male", DateOfBirth = new DateOnly(1999, 9, 9) },
-                new Patient { PatientId = 8, FullName = "Lakshmi Iyer", Gender = "Female", DateOfBirth = null },
-                new Patient { PatientId = 9, FullName = "Suresh Babu", Gender = "Male", DateOfBirth = new DateOnly(1978, 7, 14) },
-                new Patient { PatientId = 10, FullName = "Divya Reddy", Gender = "Female", DateOfBirth = new DateOnly(2000, 2, 27) }
-            );
+    new Patient { PatientId = 1, FullName = "Ravi Kumar", Gender = "Male", DateOfBirth = new DateOnly(1995, 5, 10) },
+    new Patient { PatientId = 2, FullName = "Sita Devi", Gender = "Female", DateOfBirth = new DateOnly(1990, 8, 22) },
+    new Patient { PatientId = 3, FullName = "Amit Shah", Gender = "Male", DateOfBirth = new DateOnly(1988, 1, 15) },
+    new Patient { PatientId = 4, FullName = "Neha Verma", Gender = "Female", DateOfBirth = new DateOnly(1997, 3, 30) },
+    new Patient { PatientId = 5, FullName = "Kiran Rao", Gender = "Male", DateOfBirth = new DateOnly(1985, 11, 5) },
+
+    // previously NULL → now safe default
+    new Patient { PatientId = 6, FullName = "Priya Nair", Gender = "Female", DateOfBirth = new DateOnly(2000, 1, 1) },
+    new Patient { PatientId = 7, FullName = "Arjun Patel", Gender = "Male", DateOfBirth = new DateOnly(1999, 9, 9) },
+    new Patient { PatientId = 8, FullName = "Lakshmi Iyer", Gender = "Female", DateOfBirth = new DateOnly(2000, 1, 1) },
+    new Patient { PatientId = 9, FullName = "Suresh Babu", Gender = "Male", DateOfBirth = new DateOnly(1978, 7, 14) },
+    new Patient { PatientId = 10, FullName = "Divya Reddy", Gender = "Female", DateOfBirth = new DateOnly(2000, 2, 27) }
+);
+
 
             modelBuilder.Entity<Appointment>().HasData(
                 new Appointment
